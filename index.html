@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’art du prompt</title>
+<meta name="description" content="Apprendre à mieux communiquer avec l’intelligence artificielle. Parcours simple, adapté aux personnes dyslexiques.">
+<meta name="theme-color" content="#184d75">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5c8b'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+ <div class="bar">
+  <a class="logo" href="#p1">✦ L’art du prompt</a>
+  <div class="actions">
+   <button type="button" id="aMain">🔊 Écouter</button>
+   <button type="button" id="menuBtn" aria-haspopup="dialog">☰ Menu</button>
+  </div>
+ </div>
+ <p id="aMsg" class="amsg" role="status" aria-live="polite"></p>
+</header>
+
+<dialog id="menuDlg" aria-labelledby="mT">
+ <div class="dhead"><h2 id="mT">Menu</h2><button type="button" id="menuClose">✖ Fermer</button></div>
+ <h3>Aller à</h3>
+ <ul class="mlinks">
+  <li><a href="#p1">🏠 Accueil</a></li>
+  <li><a href="#p2">💡 Comprendre l’IA</a></li>
+  <li><a href="#p3">🧱 Écrire un prompt</a></li>
+  <li><a href="#p4">✍️ S’entraîner</a></li>
+  <li><a href="#p5">🔎 Vérifier</a></li>
+  <li><a href="#p6">⚖️ Responsabilité</a></li>
+  <li><a href="#p7">✅ Quiz</a></li>
+  <li><a href="#p8">📚 Sources</a></li>
+ </ul>
+ <h3>Texte</h3>
+ <div class="mrow">
+  <button type="button" id="plus">A+ Agrandir</button>
+  <button type="button" id="moins">A− Réduire</button>
+  <button type="button" id="reset">↺ Réinitialiser</button>
+ </div>
+ <h3>Affichage</h3>
+ <div class="srow">
+  <label for="sLang">Langue</label><select id="sLang"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select>
+  <label for="sTheme">Thème</label><select id="sTheme"><option value="clair">Clair</option><option value="creme">Crème</option><option value="nuit">Nuit (sombre)</option><option value="noir">Noir contrasté</option></select>
+  <label for="sFont">Police</label><select id="sFont"><option value="Verdana,Tahoma,Arial,sans-serif">Verdana</option><option value="OpenDyslexic,Verdana,Tahoma,sans-serif">OpenDyslexic</option><option value="Arial,Helvetica,sans-serif">Arial</option></select>
+  <p id="fontNote" class="note-font" role="status"></p>
+  <label for="sSp">Espacement</label><select id="sSp"><option value="1">Large</option><option value="2">Très large</option><option value="3">Maximum</option></select>
+  <label class="chk"><input type="checkbox" id="sRuler"> Règle de lecture</label>
+  <label class="chk"><input type="checkbox" id="sHalo"> Halo autour de la souris</label>
+  <label for="sHaloSz">Taille du halo</label><select id="sHaloSz"><option value="1">Très petit</option><option value="2">Petit</option><option value="3" selected>Moyen</option><option value="4">Grand</option></select>
+ </div>
+ <h3>Audio</h3>
+ <div class="mrow">
+  <button type="button" id="aStop" aria-label="Arrêter la lecture">⏹ Arrêter</button>
+  <label for="aRate">Vitesse</label><select id="aRate"><option value="0.7">Lente</option><option value="0.9" selected>Normale</option><option value="1.1">Rapide</option></select>
+ </div>
+</dialog>
+
+<main id="contenu" tabindex="-1">
+
+<section class="page" id="p1">
+ <div class="hero">
+  <svg viewBox="0 0 240 120" aria-hidden="true" focusable="false"><rect x="8" y="8" width="140" height="48" rx="16" fill="#fff" stroke="#1f5c8b" stroke-width="3"/><path d="M28 24h90M28 40h60" stroke="#1f5c8b" stroke-width="5" stroke-linecap="round"/><rect x="92" y="64" width="140" height="48" rx="16" fill="#1b3a57"/><path d="M112 80h90M112 96h60" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+  <h1 tabindex="-1">L’art du prompt</h1>
+  <p class="sub">Apprendre à mieux communiquer avec l’intelligence artificielle</p>
+  <p>Écris des demandes claires à l’IA et vérifie ses réponses.</p>
+  <p><a class="btn big" href="#p2">▶ Commencer le parcours</a></p>
+ </div>
+ <h2>Ta mission</h2>
+ <p class="lead">Tu dois préparer un exposé de 10 minutes sur le recyclage. Tu vas t’aider de l’IA, sans lui laisser ta place.</p>
+ <h2>À la fin, tu sauras</h2>
+ <ul class="goals"><li>expliquer ce qu’est une IA générative ;</li><li>écrire un prompt clair en 4 éléments ;</li><li>repérer et vérifier une erreur de l’IA ;</li><li>utiliser l’IA de façon responsable.</li></ul>
+ <p>Durée : environ 20 minutes. Tu peux t’arrêter et reprendre quand tu veux.</p>
+ <h2>Les étapes</h2>
+ <div class="cards">
+  <a class="tile" href="#p2"><span class="ico">💡</span><b>1. Comprendre l’IA</b></a>
+  <a class="tile" href="#p3"><span class="ico">🧱</span><b>2. Écrire un prompt</b></a>
+  <a class="tile" href="#p4"><span class="ico">✍️</span><b>3. S’entraîner</b></a>
+  <a class="tile" href="#p5"><span class="ico">🔎</span><b>4. Vérifier</b></a>
+  <a class="tile" href="#p6"><span class="ico">⚖️</span><b>5. Responsabilité</b></a>
+  <a class="tile" href="#p7"><span class="ico">✅</span><b>6. Quiz</b></a>
+ </div>
+</section>
+
+<section class="page" id="p2">
+ <p class="step">Étape 1 sur 6</p>
+ <h1 tabindex="-1">Comprendre l’IA</h1>
+ <p class="mission"><b>Pour ta mission :</b> l’IA peut t’aider à construire un plan. Elle ne réfléchit pas à ta place.</p>
+ <article class="note"><span class="ico">🤖</span><div><h2>IA générative</h2><p>Elle crée du texte ou des images.</p>
+  <figure><svg viewBox="0 0 300 110" role="img" aria-labelledby="igt igd"><title id="igt">IA générative</title><desc id="igd">Une carte « Texte » avec des lignes d’écriture et une carte « Image » avec une montagne et un soleil : l’IA peut créer les deux.</desc>
+   <rect x="4" y="6" width="136" height="96" rx="14" fill="#fff" stroke="#1f5c8b" stroke-width="3"/><path d="M24 30h96M24 48h96M24 66h60" stroke="#1f5c8b" stroke-width="5" stroke-linecap="round"/><text x="72" y="94" text-anchor="middle" font-size="18" fill="#1b2a41">Texte</text>
+   <rect x="160" y="6" width="136" height="96" rx="14" fill="#eaf2f8" stroke="#1f5c8b" stroke-width="3"/><circle cx="262" cy="30" r="9" fill="#1b3a57"/><path d="M174 66l32-26 26 20 14-10 36 16z" fill="#1b3a57"/><text x="228" y="94" text-anchor="middle" font-size="18" fill="#1b2a41">Image</text></svg>
+   <figcaption>Elle peut créer un texte ou une image.</figcaption></figure></div></article>
+ <article class="note"><span class="ico">📚</span><div><h2>LLM (grand modèle de langage)</h2><p>Une IA qui a lu énormément de textes pour apprendre à écrire.</p></div></article>
+ <article class="note"><span class="ico">➡️</span><div><h2>Prédire la suite</h2><p>Elle calcule les mots les plus probables, puis en choisit un.</p>
+  <figure><svg viewBox="0 0 300 216" role="img" aria-labelledby="ft fd"><title id="ft">Prédiction du mot suivant</title><desc id="fd">La phrase « Le chat dort sur le » est suivie de trois mots possibles : canapé, très probable ; lit, probable ; toit, peu probable.</desc>
+   <rect x="4" y="4" width="292" height="44" rx="12" fill="#fff" stroke="#1b3a57" stroke-width="3"/><text x="150" y="33" text-anchor="middle" font-size="19" fill="#1b2a41">Le chat dort sur le…</text>
+   <path d="M150 52v20" stroke="#1b3a57" stroke-width="3"/><path d="M141 68l9 12 9-12z" fill="#1b3a57"/>
+   <rect x="4" y="86" width="292" height="38" rx="12" fill="#fff2d6" stroke="#1b3a57" stroke-width="3"/><text x="150" y="112" text-anchor="middle" font-size="18" fill="#1b2a41">canapé · très probable</text>
+   <rect x="4" y="130" width="292" height="38" rx="12" fill="#eaf2f8" stroke="#1b3a57" stroke-width="3"/><text x="150" y="156" text-anchor="middle" font-size="18" fill="#1b2a41">lit · probable</text>
+   <rect x="4" y="174" width="292" height="38" rx="12" fill="#fff" stroke="#1b3a57" stroke-width="3"/><text x="150" y="200" text-anchor="middle" font-size="18" fill="#1b2a41">toit · peu probable</text></svg></figure></div></article>
+ <article class="note"><span class="ico">🧩</span><div><h2>Token</h2><p>Un petit morceau de texte : un mot, un bout de mot ou un signe.</p>
+  <figure><svg viewBox="0 0 300 134" role="img" aria-labelledby="tkt tkd"><title id="tkt">Découpage en tokens</title><desc id="tkd">Le mot « bonjour » est coupé en deux petits morceaux : « bon » et « jour ».</desc>
+   <rect x="60" y="4" width="180" height="44" rx="12" fill="#fff" stroke="#1b3a57" stroke-width="3"/><text x="150" y="34" text-anchor="middle" font-size="22" fill="#1b2a41">bonjour</text>
+   <path d="M150 52v18" stroke="#1b3a57" stroke-width="3"/><path d="M141 66l9 12 9-12z" fill="#1b3a57"/>
+   <rect x="14" y="84" width="124" height="44" rx="12" fill="#eaf2f8" stroke="#1f5c8b" stroke-width="3"/><text x="76" y="114" text-anchor="middle" font-size="22" fill="#1b2a41">bon</text>
+   <rect x="162" y="84" width="124" height="44" rx="12" fill="#fff2d6" stroke="#1f5c8b" stroke-width="3"/><text x="224" y="114" text-anchor="middle" font-size="22" fill="#1b2a41">jour</text></svg>
+   <figcaption>Exemple simplifié : 2 tokens.</figcaption></figure></div></article>
+ <article class="note"><span class="ico">🪟</span><div><h2>Fenêtre de contexte</h2><p>Ce que l’IA peut garder en tête en même temps.</p>
+  <figure><svg viewBox="0 0 300 216" role="img" aria-labelledby="cwt cwd"><title id="cwt">Fenêtre de contexte</title><desc id="cwd">Deux mots anciens, oubliés, sont hors de la fenêtre. Cinq mots récents sont dans la fenêtre : Le, chat, dort, sur, le.</desc>
+   <rect x="4" y="4" width="80" height="34" rx="8" fill="#e4e8ec" stroke="#6b7785" stroke-width="2" stroke-dasharray="5"/><rect x="94" y="4" width="80" height="34" rx="8" fill="#e4e8ec" stroke="#6b7785" stroke-width="2" stroke-dasharray="5"/>
+   <text x="89" y="62" text-anchor="middle" font-size="18" fill="#1b2a41">oublié</text>
+   <rect x="4" y="76" width="292" height="104" rx="14" fill="#eaf2f8" stroke="#1f5c8b" stroke-width="3"/>
+   <g font-size="20" text-anchor="middle"><rect x="16" y="90" width="80" height="36" rx="8" fill="#fff" stroke="#1f5c8b" stroke-width="2"/><text x="56" y="115" fill="#1b2a41">Le</text><rect x="110" y="90" width="80" height="36" rx="8" fill="#fff" stroke="#1f5c8b" stroke-width="2"/><text x="150" y="115" fill="#1b2a41">chat</text><rect x="204" y="90" width="80" height="36" rx="8" fill="#fff" stroke="#1f5c8b" stroke-width="2"/><text x="244" y="115" fill="#1b2a41">dort</text><rect x="16" y="134" width="80" height="36" rx="8" fill="#fff" stroke="#1f5c8b" stroke-width="2"/><text x="56" y="159" fill="#1b2a41">sur</text><rect x="110" y="134" width="80" height="36" rx="8" fill="#fff" stroke="#1f5c8b" stroke-width="2"/><text x="150" y="159" fill="#1b2a41">le</text></g>
+   <text x="150" y="206" text-anchor="middle" font-size="18" fill="#1b2a41">Fenêtre : ce que l’IA voit</text></svg>
+   <figcaption>Les mots les plus anciens sortent de la fenêtre.</figcaption></figure></div></article>
+ <article class="note"><span class="ico">🌡️</span><div><h2>Température</h2><p>Basse : réponses stables. Haute : réponses variées.</p>
+  <figure><svg viewBox="0 0 300 164" role="img" aria-labelledby="tpt tpd"><title id="tpt">Effet de la température</title><desc id="tpd">Température basse : l’IA donne presque toujours le même mot, canapé. Température haute : l’IA donne trois mots différents, canapé, lit et toit.</desc>
+   <g font-size="19" fill="#1b2a41"><text x="4" y="22" font-weight="bold">Température basse</text><text x="4" y="104" font-weight="bold">Température haute</text></g>
+   <g stroke="#1f5c8b" stroke-width="3"><rect x="4" y="32" width="92" height="40" rx="10" fill="#eaf2f8"/><rect x="104" y="32" width="92" height="40" rx="10" fill="#eaf2f8"/><rect x="204" y="32" width="92" height="40" rx="10" fill="#eaf2f8"/>
+   <rect x="4" y="114" width="92" height="40" rx="10" fill="#fff2d6"/><rect x="104" y="114" width="92" height="40" rx="10" fill="#fff2d6"/><rect x="204" y="114" width="92" height="40" rx="10" fill="#fff2d6"/></g>
+   <g font-size="19" text-anchor="middle" fill="#1b2a41"><text x="50" y="59">canapé</text><text x="150" y="59">canapé</text><text x="250" y="59">canapé</text>
+   <text x="50" y="141">canapé</text><text x="150" y="141">lit</text><text x="250" y="141">toit</text></g></svg>
+   <figcaption>Basse : souvent pareil. Haute : plus varié.</figcaption></figure></div></article>
+ <div class="retenir"><h2>📌 À retenir</h2><ul><li>L’IA ne comprend pas comme nous.</li><li>Bien écrit ne veut pas dire exact.</li><li>Tu dois vérifier ce qu’elle écrit (étape 4).</li></ul></div>
+ <div class="pager"><a class="btn alt" href="#p1">◀ Accueil</a><a class="btn" href="#p3">Suite : écrire un prompt ▶</a></div>
+</section>
+
+<section class="page" id="p3">
+ <p class="step">Étape 2 sur 6</p>
+ <h1 tabindex="-1">Écrire un prompt</h1>
+ <p class="mission"><b>Pour ta mission :</b> tu écris la consigne qui demande un plan d’exposé.</p>
+ <p>Un <b>prompt</b> est ta consigne à l’IA. Précise 4 éléments.</p>
+ <article class="note"><span class="ico">🎭</span><div><h2>Le rôle</h2><p>Qui est l’IA ?</p><p class="ex">« Tu es un tuteur patient. »</p><p>Utile : adapte le ton.</p></div></article>
+ <article class="note"><span class="ico">🎯</span><div><h2>La tâche</h2><p>Que fait-elle ?</p><p class="ex">« Explique une variable. »</p><p>Utile : demande claire.</p></div></article>
+ <article class="note"><span class="ico">📎</span><div><h2>Le contexte</h2><p>Que sait-elle de toi ?</p><p class="ex">« Je suis débutant. »</p><p>Utile : adapte le niveau.</p></div></article>
+ <article class="note"><span class="ico">📋</span><div><h2>Le format</h2><p>Comment répond-elle ?</p><p class="ex">« En 5 puces courtes. »</p><p>Utile : réponse lisible.</p></div></article>
+ <div class="formula">Rôle + tâche + contexte + format = prompt plus clair</div>
+ <p>C’est un guide, pas une formule magique.</p>
+ <figure><svg viewBox="0 0 300 210" role="img" aria-labelledby="pzt pzd"><title id="pzt">Les 4 éléments d’un prompt</title><desc id="pzd">Quatre pièces, rôle, tâche, contexte et format, s’additionnent pour former un prompt plus clair.</desc>
+  <g stroke="#1f5c8b" stroke-width="3"><rect x="4" y="4" width="120" height="44" rx="10" fill="#fff"/><rect x="176" y="4" width="120" height="44" rx="10" fill="#eaf2f8"/><rect x="4" y="78" width="120" height="44" rx="10" fill="#fff2d6"/><rect x="176" y="78" width="120" height="44" rx="10" fill="#e4e8ec"/></g>
+  <g font-size="19" text-anchor="middle" fill="#1b2a41"><text x="64" y="33">Rôle</text><text x="236" y="33">Tâche</text><text x="64" y="107">Contexte</text><text x="236" y="107">Format</text><g font-size="26" font-weight="bold"><text x="150" y="37">+</text><text x="150" y="70">+</text><text x="150" y="111">+</text></g></g>
+  <path d="M150 126v18" stroke="#1b3a57" stroke-width="4"/><path d="M141 142l9 12 9-12z" fill="#1b3a57"/>
+  <rect x="10" y="160" width="280" height="46" rx="14" fill="#1b3a57"/><text x="150" y="190" text-anchor="middle" font-size="20" fill="#fff">Prompt plus clair</text></svg>
+  <figcaption>Chaque pièce rend le prompt plus clair.</figcaption></figure>
+ <h2>Exemple complet</h2>
+ <blockquote class="precis">
+  <p><mark>Tu es un tuteur patient.</mark> <span class="tag">rôle</span></p>
+  <p><mark>Explique-moi une variable.</mark> <span class="tag">tâche</span></p>
+  <p><mark>Je suis débutant.</mark> <span class="tag">contexte</span></p>
+  <p><mark>Réponds en 5 puces courtes.</mark> <span class="tag">format</span></p></blockquote>
+ <div class="pager"><a class="btn alt" href="#p2">◀ Précédent</a><a class="btn" href="#p4">Suite : s’entraîner ▶</a></div>
+</section>
+
+<section class="page" id="p4">
+ <p class="step">Étape 3 sur 6</p>
+ <h1 tabindex="-1">S’entraîner</h1>
+ <p>Compare un prompt vague et un prompt précis. Puis crée le tien dans « Mon outil ».</p>
+ <div data-tabs>
+  <div class="tablist"><button data-t="c1">📖 Cours</button><button data-t="c2">🎤 Exposé</button><button data-t="c3">📝 Examen</button><button data-t="c4">📋 Modèle</button><button data-t="c5">🛠️ Mon outil</button></div>
+  <div class="panel" id="c1"><h2>Comprendre un cours</h2>
+   <blockquote class="vague"><p><b>❌ Trop vague</b></p><p>« Explique-moi ce cours. »</p><p>Manque : le cours, le niveau.</p></blockquote>
+   <blockquote class="precis"><p><b>✅ Plus précis</b></p><p>« Tu es un professeur patient. Explique-moi la probabilité conditionnelle. Je suis en première année. Réponds en 4 étapes avec un exemple. »</p></blockquote>
+   <ul class="four"><li><b>Rôle</b> professeur patient</li><li><b>Tâche</b> expliquer la notion</li><li><b>Contexte</b> première année</li><li><b>Format</b> 4 étapes et un exemple</li></ul>
+   <p><b>Résultat :</b> une explication adaptée à ton niveau, à vérifier ensuite.</p></div>
+  <div class="panel" id="c2"><h2>Préparer un exposé (ta mission)</h2>
+   <blockquote class="vague"><p><b>❌ Trop vague</b></p><p>« Aide-moi pour mon exposé. »</p><p>Manque : le sujet, la durée.</p></blockquote>
+   <blockquote class="precis"><p><b>✅ Plus précis</b></p><p>« Tu es un coach en expression orale. Propose un plan d’exposé sur le recyclage. Il dure 10 minutes. Donne 3 parties, chacune avec un titre. »</p></blockquote>
+   <ul class="four"><li><b>Rôle</b> coach en expression orale</li><li><b>Tâche</b> proposer un plan</li><li><b>Contexte</b> exposé de 10 minutes</li><li><b>Format</b> 3 parties, chacune avec un titre</li></ul>
+   <p><b>Résultat :</b> un plan à vérifier.</p></div>
+  <div class="panel" id="c3"><h2>Réviser un examen</h2>
+   <blockquote class="vague"><p><b>❌ Trop vague</b></p><p>« Fais-moi réviser. »</p><p>Manque : la matière, la méthode.</p></blockquote>
+   <blockquote class="precis"><p><b>✅ Plus précis</b></p><p>« Tu es un examinateur bienveillant. Pose-moi 5 questions sur les bases de données. Je suis débutant. Pose une question à la fois et corrige mes réponses. »</p></blockquote>
+   <ul class="four"><li><b>Rôle</b> examinateur bienveillant</li><li><b>Tâche</b> poser 5 questions</li><li><b>Contexte</b> débutant</li><li><b>Format</b> une question à la fois, avec correction</li></ul>
+   <p><b>Résultat :</b> un entraînement corrigé, à vérifier.</p></div>
+  <div class="panel" id="c4"><h2>Modèle à copier</h2>
+   <blockquote><p>Tu es [RÔLE].</p><p>Je souhaite que tu [TÂCHE].</p><p>Voici mon contexte : [CONTEXTE].</p><p>Présente ta réponse sous la forme suivante : [FORMAT ATTENDU].</p></blockquote>
+   <p><button type="button" class="btn" id="copModele">📋 Copier le modèle</button></p>
+   <p id="msgModele" role="status" aria-live="polite"></p></div>
+  <div class="panel" id="c5"><h2>Crée ton prompt</h2>
+   <p>Remplis les 4 cases. Ton prompt se construit tout seul. Ensuite, copie-le et colle-le dans l’IA de ton choix.</p>
+   <div class="tool">
+    <label for="in1">🎭 Rôle</label><input id="in1" type="text" placeholder="ex. un tuteur patient">
+    <label for="in2">🎯 Tâche</label><input id="in2" type="text" placeholder="ex. m’expliques une notion">
+    <label for="in3">📎 Contexte</label><input id="in3" type="text" placeholder="ex. je suis débutant">
+    <label for="in4">📋 Format</label><input id="in4" type="text" placeholder="ex. 5 puces courtes">
+    <label for="out">Ton prompt</label><textarea id="out" rows="8" readonly></textarea>
+    <p><button type="button" class="btn" id="copOut">📋 Copier mon prompt</button> <button type="button" class="btn alt" id="vide">🗑 Effacer</button></p>
+    <p id="msgCopie" role="status" aria-live="polite"></p>
+   </div></div>
+ </div>
+ <div class="pager"><a class="btn alt" href="#p3">◀ Précédent</a><a class="btn" href="#p5">Suite : vérifier ▶</a></div>
+</section>
+
+<section class="page" id="p5">
+ <p class="step">Étape 4 sur 6</p>
+ <h1 tabindex="-1">Vérifier les réponses</h1>
+ <p class="mission"><b>Pour ta mission :</b> tu vérifies chaque chiffre du plan avant de l’utiliser.</p>
+ <article class="note"><span class="ico">🌫️</span><div><h2>Hallucination</h2><p>Une information fausse, présentée comme vraie.</p></div></article>
+ <h2>Signaux d’alerte</h2>
+ <ul class="flags"><li>🚩 Chiffre très précis, sans source</li><li>🚩 Date ou fait douteux</li><li>🚩 Source introuvable</li><li>🚩 Réponse trop sûre d’elle</li><li>🚩 Aucune nuance</li></ul>
+ <h2>5 étapes</h2>
+ <p>Une source fiable : un site officiel, un cours, un livre ou un article scientifique.</p>
+ <ol class="steps"><li><b>Lire</b> la réponse</li><li><b>Repérer</b> les faits clés (chiffres, dates, noms)</li><li><b>Vérifier</b> avec des sources fiables</li><li><b>Comparer</b> avec la réponse de l’IA</li><li><b>Corriger</b> ou supprimer ce qui est faux</li></ol>
+ <figure><svg viewBox="0 0 300 208" role="img" aria-labelledby="vft vfd"><title id="vft">Vérifier une réponse</title><desc id="vfd">Trois étapes : la réponse de l’IA, une source fiable, puis je corrige.</desc>
+  <g stroke="#1f5c8b" stroke-width="3"><rect x="4" y="4" width="292" height="46" rx="12" fill="#fff"/><rect x="4" y="80" width="292" height="46" rx="12" fill="#eaf2f8"/><rect x="4" y="156" width="292" height="46" rx="12" fill="#fff2d6"/></g>
+  <g font-size="20" fill="#1b2a41"><text x="150" y="34" text-anchor="middle">Réponse de l’IA</text><text x="150" y="110" text-anchor="middle">Source fiable</text><text x="150" y="186" text-anchor="middle">Je corrige</text></g>
+  <path d="M150 52 v12" stroke="#1b3a57" stroke-width="4"/><path d="M141 62 l9 12 9-12z" fill="#1b3a57"/><path d="M150 128 v12" stroke="#1b3a57" stroke-width="4"/><path d="M141 138 l9 12 9-12z" fill="#1b3a57"/></svg>
+  <figcaption>Résumé : je compare avec une source fiable avant de corriger.</figcaption></figure>
+ <div class="alert"><p>Demander « Es-tu sûre ? » à l’IA ne suffit pas. Elle peut répéter son erreur.</p></div>
+ <h2>Exemple</h2>
+ <div class="card"><p>L’IA dit (exemple inventé) : « Selon Martin (2019), 83,4 % des déchets plastiques sont recyclés en France. » Ce chiffre est inventé pour l’exemple.</p><p>🚩 Chiffre précis, aucune source. ✔ Je cherche l’étude. Introuvable : je ne l’utilise pas.</p></div>
+ <div class="pager"><a class="btn alt" href="#p4">◀ Précédent</a><a class="btn" href="#p6">Suite : responsabilité ▶</a></div>
+</section>
+
+<section class="page" id="p6">
+ <p class="step">Étape 5 sur 6</p>
+ <h1 tabindex="-1">Responsabilité</h1>
+ <p class="mission"><b>Pour ta mission :</b> tu présentes l’exposé : tu en es responsable.</p>
+ <article class="note"><span class="ico">🔒</span><div><h2>Confidentialité</h2><p>Ne partage pas de documents privés ou confidentiels.</p></div></article>
+ <article class="note"><span class="ico">🪪</span><div><h2>Données personnelles</h2><p>Pas de nom complet, pas d’adresse, pas d’information de santé.</p></div></article>
+ <article class="note"><span class="ico">📢</span><div><h2>Transparence</h2><p>Dis que tu as utilisé l’IA, et pour quoi faire.</p></div></article>
+ <article class="note"><span class="ico">🏫</span><div><h2>Règles de l’établissement</h2><p>Vérifie ce qui est permis.</p></div></article>
+ <article class="note"><span class="ico">✍️</span><div><h2>Ton travail</h2><p>Tu restes responsable.</p></div></article>
+ <article class="note"><span class="ico">🧠</span><div><h2>Esprit critique</h2><p>Questionne chaque réponse.</p></div></article>
+ <article class="note"><span class="ico">⚠️</span><div><h2>Biais et limites</h2><p>L’IA peut être partiale ou incomplète.</p></div></article>
+ <figure><svg viewBox="0 0 300 208" role="img" aria-labelledby="rst rsd"><title id="rst">Toi, tu décides</title><desc id="rsd">Trois étapes : l’IA propose, je vérifie, puis je décide. La décision finale reste à moi.</desc>
+  <g stroke="#1f5c8b" stroke-width="3"><rect x="4" y="4" width="292" height="46" rx="12" fill="#e4e8ec"/><rect x="4" y="80" width="292" height="46" rx="12" fill="#eaf2f8"/><rect x="4" y="156" width="292" height="46" rx="12" fill="#fff2d6" stroke-width="5"/></g>
+  <g font-size="20" fill="#1b2a41"><text x="150" y="34" text-anchor="middle">L’IA propose</text><text x="150" y="110" text-anchor="middle">Je vérifie</text><text x="150" y="186" text-anchor="middle" font-weight="bold">Je décide</text></g>
+  <path d="M150 52 v12" stroke="#1b3a57" stroke-width="4"/><path d="M141 62 l9 12 9-12z" fill="#1b3a57"/><path d="M150 128 v12" stroke="#1b3a57" stroke-width="4"/><path d="M141 138 l9 12 9-12z" fill="#1b3a57"/></svg>
+  <figcaption>La décision finale reste à toi.</figcaption></figure>
+ <div class="retenir"><p><b>L’IA est un outil d’aide. Elle ne remplace pas ton jugement, ton travail ni ta responsabilité.</b></p></div>
+ <div class="pager"><a class="btn alt" href="#p5">◀ Précédent</a><a class="btn" href="#p7">Suite : quiz ▶</a></div>
+</section>
+
+<section class="page" id="p7">
+ <p class="step">Étape 6 sur 6</p>
+ <h1 tabindex="-1">Quiz final</h1>
+ <div id="quiz" aria-live="polite"></div>
+ <div class="pager"><a class="btn alt" href="#p6">◀ Précédent</a><a class="btn" href="#p8">Suite : sources ▶</a></div>
+</section>
+
+<section class="page" id="p8">
+ <h1 tabindex="-1">Sources et fiche réflexive</h1>
+ <p>Trois onglets : les sources, l’usage de l’IA et la fiche réflexive.</p>
+ <div data-tabs>
+  <div class="tablist"><button data-t="f1">📚 Sources</button><button data-t="f2">🤖 Usage de l’IA</button><button data-t="f3">🧾 Fiche réflexive</button></div>
+  <div class="panel" id="f1"><h2>Sources</h2>
+   <h3>Contenu</h3>
+   <ul><li>Guide « Conception et analyse de prompts IA ». <em>[Auteur, année à compléter.]</em></li>
+   <li>Cahier des charges « Médiation Inclusive sur l’Art du Prompt », 2026-2027. <em>[À compléter.]</em></li></ul>
+   <h3>Adaptation</h3>
+   <ul><li>British Dyslexia Association, <em>Dyslexia Style Guide</em> (2018, mise à jour 2023) : police sans empattement, interligne 1,5, gras plutôt qu’italique ou soulignement, texte aligné à gauche.</li>
+   <li>Dyslexia Scotland, <em>Dyslexia-friendly typed formats</em> : l’espacement compte plus que la police ; le choix reste personnel.</li>
+   <li>W3C, <em>Web Content Accessibility Guidelines (WCAG) 2.2</em> : contraste, espacement du texte, taille des zones à toucher.</li></ul>
+   <h3>Police et crédits</h3>
+   <ul><li>Police OpenDyslexic, Abbie Gonzalez, licence SIL Open Font 1.1 (fichiers fournis par le paquet Fontsource). Licence dans le dossier <b>fonts</b>.</li>
+   <li>Pictogrammes : emojis de l’appareil. Schémas : SVG créés pour ce site.</li></ul>
+   <p><b>Autres ressources externes :</b> aucune. Le site n’envoie aucune donnée.</p></div>
+  <div class="panel" id="f2"><h2>Usage de l’IA</h2>
+   <p><b>Outil :</b> Claude (Anthropic).</p>
+   <p><b>Pour :</b> plan, rédaction, code, schémas, vérifications techniques (contrastes, clavier, zoom, mobile).</p>
+   <p><b>Vérifié par l’équipe :</b> <em>[à compléter : relecture des contenus avec le guide.]</em></p></div>
+  <div class="panel" id="f3"><h2>Fiche réflexive</h2>
+   <h3>Public visé</h3>
+   <p>Étudiants débutants en IA, avec des troubles DYS, surtout la dyslexie. Les phrases courtes et le vocabulaire simple aident aussi les étudiants dont le français n’est pas la langue d’origine.</p>
+   <h3>Obstacles repérés</h3>
+   <ul><li>Lecture lente et fatigante.</li><li>Lignes qui se confondent, perte de la ligne.</li><li>Textes denses et consignes longues.</li><li>Mots techniques inconnus.</li><li>Attention qui se disperse.</li></ul>
+   <h3>Mesures et raisons</h3>
+   <div class="scroll"><table><thead><tr><th scope="col">Mesure</th><th scope="col">Pourquoi</th></tr></thead><tbody>
+    <tr class="grp"><th scope="colgroup" colspan="2">Lire plus facilement</th></tr>
+    <tr><td>Police Verdana à 130 %, réglable de 100 à 200 %</td><td>Lettres larges et distinctes. Chacun règle sa taille.</td></tr>
+    <tr><td>Interligne et espaces réglables, 3 niveaux</td><td>L’espacement aide plus que la forme des lettres.</td></tr>
+    <tr><td>Texte à gauche, lignes courtes, gras au lieu d’italique, pas de majuscules en bloc</td><td>Espaces réguliers, lettres qui ne se collent pas.</td></tr>
+    <tr><td>4 thèmes : clair, crème, nuit, noir. Contraste du texte d’au moins 7 pour 1 (niveau AAA)</td><td>Un blanc trop vif peut éblouir. Le choix revient au lecteur.</td></tr>
+    <tr><td>OpenDyslexic en option</td><td>Certains la préfèrent. Les études ne montrent pas de gain pour tous : ce n’est donc pas imposé.</td></tr>
+    <tr class="grp"><th scope="colgroup" colspan="2">Se repérer</th></tr>
+    <tr><td>Une page par étape, « Étape 3 sur 6 », bouton « Suite : … »</td><td>On sait où l’on est et ce qui vient ensuite.</td></tr>
+    <tr><td>Menu unique, 2 clics maximum</td><td>Moins de choix à retenir.</td></tr>
+    <tr><td>Règle de lecture ou halo</td><td>Cache le reste de la page pour suivre une ligne.</td></tr>
+    <tr class="grp"><th scope="colgroup" colspan="2">Comprendre</th></tr>
+    <tr><td>Une idée par carte, phrases courtes, un exemple par notion</td><td>Moins de mémoire de travail.</td></tr>
+    <tr><td>Texte + pictogramme + schéma décrit à voix haute</td><td>Double codage : deux chemins vers le sens.</td></tr>
+    <tr><td>Mots techniques expliqués dès le premier emploi</td><td>Moins de barrières de vocabulaire.</td></tr>
+    <tr><td>Une mission fil rouge : l’exposé sur le recyclage</td><td>Un but concret relie les 6 étapes.</td></tr>
+    <tr class="grp"><th scope="colgroup" colspan="2">Agir sans stress</th></tr>
+    <tr><td>Audio avec phrase surlignée, 3 vitesses</td><td>Écouter en suivant le texte.</td></tr>
+    <tr><td>Boutons d’au moins 44 px, focus visible, tout au clavier</td><td>Moins de fatigue, moins d’erreurs de clic.</td></tr>
+    <tr><td>Aucune animation. ✔ et ✖ toujours avec un mot</td><td>Moins de distraction. Jamais la couleur seule.</td></tr>
+    <tr><td>Quiz corrigé tout de suite, avec « Revoir »</td><td>L’erreur sert à apprendre.</td></tr>
+   </tbody></table></div>
+   <h3>Limites</h3>
+   <ul><li>Pas encore testé avec des étudiants dyslexiques. Seules des vérifications techniques ont été faites.</li>
+   <li>Traductions anglaise et espagnole à faire relire par des locuteurs natifs.</li>
+   <li>La voix de l’audio dépend du navigateur.</li>
+   <li>Les emojis changent selon l’appareil.</li></ul>
+   <h3>Pistes pour la suite</h3>
+   <ul><li>Tester avec 2 ou 3 étudiants et noter ce qui gêne.</li><li>Ajouter un lexique avec traduction.</li><li>Proposer une version imprimable en gros caractères.</li></ul>
+   <p>Ces aménagements améliorent le confort de lecture. Ils ne garantissent pas une accessibilité parfaite.</p></div>
+ </div>
+ <div class="pager"><a class="btn alt" href="#p7">◀ Quiz</a><a class="btn" href="#p1">🏠 Accueil</a></div>
+</section>
+</main>
+
+<footer><p>Projet « Médiation Inclusive sur l’Art du Prompt » · 2026-2027</p></footer>
+<div id="ruler" hidden aria-hidden="true"></div>
+<div id="halo" hidden aria-hidden="true"></div>
+<script src="i18n-data.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

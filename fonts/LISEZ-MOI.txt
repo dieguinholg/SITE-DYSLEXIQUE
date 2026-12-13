@@ -1,0 +1,6 @@
+POLICE OPENDYSLEXIC
+
+Les fichiers OpenDyslexic-Regular.woff2 et OpenDyslexic-Bold.woff2 sont inclus dans ce dossier.
+Auteur : Abbie Gonzalez (opendyslexic.org). Licence : SIL Open Font License 1.1 (voir LICENSE-OpenDyslexic-OFL.txt).
+Fichiers fournis par le paquet Fontsource @fontsource/opendyslexic (sous-ensemble latin).
+Elle se choisit dans Menu > Affichage > Police.
